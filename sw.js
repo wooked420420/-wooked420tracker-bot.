@@ -1,5 +1,5 @@
-const CACHE = "wooked420tracker-v1";
-const ASSETS = ["./", "./index.html", "./app.js", "./manifest.webmanifest"];
+const CACHE = "wooked420tracker-v2";
+const ASSETS = ["./", "./index.html", "./app.js", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));
