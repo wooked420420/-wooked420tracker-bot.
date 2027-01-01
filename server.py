@@ -60,6 +60,11 @@ def service_worker() -> FileResponse:
     return FileResponse("sw.js", media_type="text/javascript")
 
 
+@app.get("/icon.svg", include_in_schema=False)
+def frontend_icon() -> FileResponse:
+    return FileResponse("icon.svg", media_type="image/svg+xml")
+
+
 @app.get("/health")
 def health_check() -> dict:
     return {
