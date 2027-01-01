@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#090d16">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="wooked420tracker-bot">
+  <title>wooked420tracker-bot</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <style>
+    :root {
+      --bg: #090d16;
+      --card: #121826;
+      --border: #1e293b;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.15);
+      --blue: #38bdf8;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --safe-top: env(safe-area-inset-top, 20px);
+      --safe-bottom: env(safe-area-inset-bottom, 20px);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      padding: calc(var(--safe-top) + 12px) 16px calc(var(--safe-bottom) + 84px);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #042f2e;
+      font-weight: 800;
+    }
+
+    h1 { margin: 0; font-size: 17px; }
+    .subtitle { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 999px;
+      color: var(--warn);
+      background: rgba(245, 158, 11, 0.12);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .status.live {
+      color: var(--accent);
+      border-color: rgba(16, 185, 129, 0.3);
+      background: var(--accent-soft);
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .card {
+      margin-bottom: 14px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--card);
+    }
+
+    .card-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .input-group { display: flex; flex-direction: column; gap: 10px; }
+
+    select, input, textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      background: #090d16;
+      color: var(--text);
+      padding: 12px 14px;
+      font-size: 16px;
+    }
+
+    textarea { resize: vertical; }
+    select:focus, input:focus, textarea:focus { border-color: var(--accent); }
+
+    .btn {
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #042f2e;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn.blue { background: var(--blue); color: #082f49; }
+    .btn.secondary { background: #1e293b; color: var(--text); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .tool-chip {
+      min-height: 74px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #0f172a;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .tool-chip strong { color: var(--blue); font-size: 14px; }
+    .tool-chip span { color: var(--muted); font-size: 11px; }
+
+    pre.terminal {
+      max-height: 280px;
+      overflow-y: auto;
+      margin: 12px 0 0;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #05080f;
+      color: #34d399;
+      font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .checklist-item:last-child { border-bottom: 0; }
+    .checklist-item input { width: 20px; height: 20px; accent-color: var(--accent); }
+    .checklist-item label { font-size: 14px; line-height: 1.4; }
+    .checklist-item.done label { color: var(--muted); text-decoration: line-through; }
+
+    .log-entry {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding: 10px 12px;
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      background: #090d16;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .log-meta { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; }
+    .del-btn { border: 0; background: transparent; color: var(--danger); cursor: pointer; font-weight: 800; }
+
+    nav {
+      position: fixed;
+      z-index: 100;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 8px calc(var(--safe-bottom) + 6px);
+      border-top: 1px solid var(--border);
+      background: rgba(18, 24, 38, 0.96);
+      backdrop-filter: blur(16px);
+    }
+
+    .tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      border: 0;
+      background: none;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active { color: var(--accent); }
+    .tab-icon { font-size: 18px; }
+
+    @media (max-width: 390px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="avatar">W4</div>
+      <div>
+        <h1>wooked420tracker-bot</h1>
+        <span class="subtitle">iOS Command & Recon Hub</span>
+      </div>
+    </div>
+    <div id="nodeStatus" class="status">LOCAL ONLY</div>
+  </header>
+
+  <main>
+    <section id="tab-osint" class="section active">
+      <div class="card">
+        <div class="card-title">Multi-Vector Target Pivot &amp; CLI Scan</div>
+        <div class="input-group">
+          <select id="pivotType">
+            <option value="phone">Phone Number (+1XXXXXXXXXX)</option>
+            <option value="username">Username / Handle</option>
+            <option value="domain">Domain / Root Host</option>
+            <option value="email">Email Address</option>
+            <option value="ip">IPv4 / IPv6 Address</option>
+          </select>
+          <input id="pivotQuery" type="text" placeholder="Enter target value..." autocomplete="off" autocapitalize="none" spellcheck="false">
+          <div class="grid-2">
+            <button class="btn" id="webPivotBtn">Web Pivots</button>
+            <button class="btn blue" id="cliScanBtn">Run CLI Node</button>
+          </div>
+        </div>
+        <pre id="cliTerminal" class="terminal" style="display:none"></pre>
+        <div id="pivotResults" class="grid-2" style="margin-top:14px"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Core OSINT Frameworks</div>
+        <div class="grid-2">
+          <a class="tool-chip" href="https://osintframework.com" target="_blank" rel="noopener noreferrer"><strong>OSINT Framework</strong><span>Full discovery tree</span></a>
+          <a class="tool-chip" href="https://crt.sh" target="_blank" rel="noopener noreferrer"><strong>crt.sh</strong><span>Certificate transparency</span></a>
+          <a class="tool-chip" href="https://shodan.io" target="_blank" rel="noopener noreferrer"><strong>Shodan</strong><span>Exposed services</span></a>
+          <a class="tool-chip" href="https://urlscan.io" target="_blank" rel="noopener noreferrer"><strong>urlscan.io</strong><span>HTTP and DOM trace</span></a>
+          <a class="tool-chip" href="https://haveibeenpwned.com" target="_blank" rel="noopener noreferrer"><strong>HIBP</strong><span>Breach exposure check</span></a>
+          <a class="tool-chip" href="https://github.com" target="_blank" rel="noopener noreferrer"><strong>GitHub</strong><span>Public account records</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-redteam" class="section">
+      <div class="card">
+        <div class="card-title"><span>Authorized Audit Pipeline</span><button id="resetChecklistBtn" class="btn secondary" style="width:auto;padding:5px 10px">Reset</button></div>
+        <div id="checklistContainer"></div>
+      </div>
+    </section>
+
+    <section id="tab-tracker" class="section">
+      <div class="card">
+        <div class="card-title">FastAPI Backend Node URL</div>
+        <div class="input-group">
+          <input id="apiUrlInput" type="url" placeholder="https://host.example or http://192.168.1.50:8000">
+          <input id="apiKeyInput" type="password" autocomplete="off" placeholder="Optional API key">
+          <button id="saveApiUrlBtn" class="btn secondary">Save &amp; Test Connection</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Log Target / Finding</div>
+        <div class="input-group">
+          <input id="logTitle" type="text" placeholder="Target label">
+          <textarea id="logNote" rows="3" placeholder="Findings or next steps..."></textarea>
+          <button id="saveLogBtn" class="btn">Save to Tracker</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>Active Tracker Feed</span><span id="logCount" style="color:var(--accent)">0</span></div>
+        <div id="logFeed"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav>
+    <button class="tab-btn active" data-tab="osint"><span class="tab-icon">📡</span><span>OSINT &amp; CLI</span></button>
+    <button class="tab-btn" data-tab="redteam"><span class="tab-icon">🛡️</span><span>Audit Ops</span></button>
+    <button class="tab-btn" data-tab="tracker"><span class="tab-icon">🤖</span><span>Node &amp; Logs</span></button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>

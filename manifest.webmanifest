@@ -1,0 +1,10 @@
+{
+  "name": "wooked420tracker-bot",
+  "short_name": "Wooked420",
+  "description": "iOS OSINT command and audit dashboard",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
+  "icons": []
+}
